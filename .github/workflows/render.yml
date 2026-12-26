@@ -42,17 +42,17 @@ jobs:
           pip install -r requirements.txt
 
       - name: Render preview
-        if: github.event_name == 'push' || inputs.render_mode == 'preview'
+        if: github.event_name == 'workflow_dispatch' && inputs.render_mode == 'preview'
         run: |
           python main.py --duration 5 --fps 24 --width 540 --height 960 --output output/anime-preview.mp4
 
       - name: Render full video
-        if: github.event_name == 'workflow_dispatch' && inputs.render_mode == 'full'
+        if: github.event_name == 'push' || inputs.render_mode == 'full'
         run: |
           python main.py --duration 60 --fps 30 --width 1080 --height 1920 --output output/anime-short.mp4
 
       - name: Upload preview
-        if: github.event_name == 'push' || inputs.render_mode == 'preview'
+        if: github.event_name == 'workflow_dispatch' && inputs.render_mode == 'preview'
         uses: actions/upload-artifact@v4
         with:
           name: anime-video-preview
@@ -61,7 +61,7 @@ jobs:
           retention-days: 7
 
       - name: Upload full video
-        if: github.event_name == 'workflow_dispatch' && inputs.render_mode == 'full'
+        if: github.event_name == 'push' || inputs.render_mode == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: anime-video-full
