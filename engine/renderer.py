@@ -33,13 +33,18 @@ def _mix(a, b, t):
 
 def _curve(draw, points, fill, width=3, steps=24):
     # Smooth cubic Bezier stroke.
-    p0, p1, p2, p3 = points
     pts = []
     for i in range(steps+1):
         t = i/steps
         u = 1-t
-        x = u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0]
-        y = u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1]
+        if len(points) == 3:
+            p0, p1, p2 = points
+            x = u*u*p0[0] + 2*u*t*p1[0] + t*t*p2[0]
+            y = u*u*p0[1] + 2*u*t*p1[1] + t*t*p2[1]
+        else:
+            p0, p1, p2, p3 = points
+            x = u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0]
+            y = u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1]
         pts.append((int(x), int(y)))
     draw.line(pts, fill=fill, width=max(1,int(width)), joint="curve")
 
