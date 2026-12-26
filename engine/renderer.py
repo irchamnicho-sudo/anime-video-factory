@@ -223,4 +223,4 @@ def draw_frame(t, width, height, scene, character):
         od.rectangle((0,y,width,y+4), fill=(7,12,24,alpha))
     im = Image.alpha_composite(im, overlay)
     _caption(ImageDraw.Draw(im, "RGBA"), scene.get("caption",""), width, height)
-    return im.convert("RGB)
+    return im.convert("RGB")
