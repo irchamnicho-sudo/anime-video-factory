@@ -1,0 +1,53 @@
+name: Render Anime Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_mode:
+        description: "Choose a quick preview or the full vertical video"
+        required: true
+        default: "preview"
+        type: choice
+        options:
+          - preview
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Render preview
+        if: inputs.render_mode == 'preview'
+        run: |
+          python main.py --duration 5 --fps 24 --width 540 --height 960 --output output/anime-preview.mp4
+
+      - name: Render full video
+        if: inputs.render_mode == 'full'
+        run: |
+          python main.py --duration 60 --fps 30 --width 1080 --height 1920 --output output/anime-short.mp4
+
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: anime-video-${{ inputs.render_mode }}
+          path: output/*.mp4
+          if-no-files-found: error
+          retention-days: 7
