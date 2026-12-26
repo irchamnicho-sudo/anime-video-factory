@@ -219,7 +219,7 @@ def draw_frame(t, width, height, scene, character):
     overlay = Image.new("RGBA", (width, height), (0,0,0,0))
     od = ImageDraw.Draw(overlay)
     for y in range(int(height*.84), height, 4):
-        alpha = int(125*((y-height*.84)/(height*.16))**1.2)
+        alpha = int(125*(max(0.0, (y-height*.84))/(height*.16))**1.2)
         od.rectangle((0,y,width,y+4), fill=(7,12,24,alpha))
     im = Image.alpha_composite(im, overlay)
     _caption(ImageDraw.Draw(im, "RGBA"), scene.get("caption",""), width, height)
